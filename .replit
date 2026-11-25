@@ -12,3 +12,11 @@ run = ["sh", "-c", "cd site && npm start -- -H 0.0.0.0 -p ${PORT:-3000}"]
 [[ports]]
 localPort = 3000
 externalPort = 80
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 25049
+externalPort = 3000
