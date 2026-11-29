@@ -4,6 +4,7 @@ import { Fraunces } from "next/font/google";
 import "./globals.css";
 import { DEMO_MODE, SITE_NAME } from "@/lib/config";
 import { getMe } from "@/lib/data";
+import SiteNav from "@/components/SiteNav";
 
 const display = Fraunces({ subsets: ["latin"], weight: ["600", "700"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
 
@@ -23,18 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <header className="site">
           <div className="wrap">
             <Link href="/" className="brand">the <span>wish</span> list</Link>
-            <nav className="main">
-              <Link href="/feed">Browse<span className="wide"> wishes</span></Link>
-              <Link href="/wish/new">Post<span className="wide"> a wish</span></Link>
-              {me && <Link href="/gifts">Gifts</Link>}
-              {me && <Link href="/payouts">Payouts</Link>}
-              {me?.isAdmin && <Link href="/admin">Review</Link>}
-              {me ? (
-                <form action="/auth/signout" method="post"><button className="btn small secondary">Sign out</button></form>
-              ) : (
-                <Link href="/login" className="btn small">Sign in</Link>
-              )}
-            </nav>
+            <SiteNav signedIn={!!me} isAdmin={!!me?.isAdmin} />
           </div>
         </header>
         <main className="wrap">{children}</main>

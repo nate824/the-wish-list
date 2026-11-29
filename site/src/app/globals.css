@@ -48,7 +48,8 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 nav.main { display: flex; gap: 16px; align-items: center; font-size: 0.95rem; }
 nav.main a { text-decoration: none; color: rgba(251, 243, 228, 0.78); }
 nav.main a:hover { color: #fff; }
-header.site .btn.secondary { color: var(--cream); border-color: rgba(251, 243, 228, 0.35); }
+header.site .btn.secondary { background: transparent; color: var(--cream); border-color: rgba(251, 243, 228, 0.45); }
+header.site .btn.secondary:hover { background: var(--cream); color: var(--pine); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 10px 18px; border-radius: 999px; border: 1px solid transparent;
@@ -139,10 +140,31 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); v
 nav.main a.btn { color: var(--accent-ink); }
 nav.main a.btn:hover { color: #fff; }
 nav.main a, .brand { white-space: nowrap; }
-@media (max-width: 560px) {
-  nav.main { gap: 10px; font-size: 0.85rem; }
+/* Header: position anchors the phone menu panel */
+header.site { position: relative; z-index: 20; }
+.navtoggle { display: none; }
+@media (max-width: 760px) {
   nav.main .wide { display: none; }
+  .navtoggle {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 42px; height: 42px; padding: 0 10px; border-radius: 10px; cursor: pointer;
+    background: transparent; border: 1px solid rgba(251, 243, 228, 0.35);
+  }
+  .navtoggle span { display: block; height: 2px; border-radius: 2px; background: var(--cream); transition: transform 0.2s, opacity 0.2s; }
+  .navtoggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .navtoggle.open span:nth-child(2) { opacity: 0; }
+  .navtoggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  nav.main {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; margin-top: 3px;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 6px 16px 16px; font-size: 1.05rem;
+    background: var(--pine-deep); border-bottom: 3px solid var(--gold); box-shadow: 0 3px 0 0 var(--accent), var(--shadow);
+  }
+  nav.main.open { display: flex; }
+  nav.main > a:not(.btn) { padding: 12px 2px; border-bottom: 1px solid rgba(251, 243, 228, 0.12); }
+  nav.main > a.btn, nav.main form { margin-top: 14px; }
+  nav.main form .btn, nav.main > a.btn { width: 100%; justify-content: center; text-align: center; padding: 10px; }
 }
+@media (prefers-reduced-motion: reduce) { .navtoggle span { transition: none; } }
 
 /* Pooled funding progress: solid = money in, striped = saved cards waiting for the wish to fill */
 .fundbar { display: flex; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
