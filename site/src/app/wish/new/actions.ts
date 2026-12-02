@@ -69,8 +69,8 @@ export async function postWish(_prev: PostState, form: FormData): Promise<PostSt
     p_accepts_stripe: stripe,
   });
   if (error) {
-    if (error.message.includes("PRICE_CAP") || error.message.includes("OPEN_LIMIT")) {
-      return { error: error.message.replace(/^.*(PRICE_CAP|OPEN_LIMIT): /, "") + "." };
+    if (error.message.includes("PRICE_CAP") || error.message.includes("OPEN_LIMIT") || error.message.includes("GIVE_FIRST")) {
+      return { error: error.message.replace(/^.*(PRICE_CAP|OPEN_LIMIT|GIVE_FIRST): /, "") + "." };
     }
     return { error: error.message };
   }

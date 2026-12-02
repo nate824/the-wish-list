@@ -65,7 +65,7 @@ export default async function DrawPage({ searchParams }: { searchParams: Promise
         <Link href={`/wish/${wish.id}`} className="btn">
           {left < wish.price_usd_cents ? `Chip in (${usd(left)} to go)` : "Grant this wish"}
         </Link>
-        <p className="hint" style={{ margin: 0 }}>Cover all of it or any part, from {usd(Math.min(limits.min_contribution_cents, left))} up.</p>
+        <p className="hint" style={{ margin: 0 }}>Cover all of it or any part, from {usd(Math.min(limits.min_contribution_cents, left))} up. Each gift unlocks one wish of your own.</p>
       </div>
 
       {!DEMO_MODE && expiresAt && (

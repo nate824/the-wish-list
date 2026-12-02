@@ -37,12 +37,12 @@ export default async function WishPage({ params, searchParams }: {
       )}
       {(paid || funded) && (
         <div className="notice ok">
-          {funded ? "That covered it. The wish is funded and every pledge is being charged now. 🎁" : "Payment received. Thank you!"} Your giving score goes up as soon as it clears. <Link href="/draw">Draw another name</Link>.
+          {funded ? "That covered it. The wish is funded and every pledge is being charged now. 🎁" : "Payment received. Thank you!"} Your giving score goes up as soon as it clears, and you can now <Link href="/wish/new">post a wish of your own</Link> or <Link href="/draw">draw another name</Link>.
         </div>
       )}
       {pledged && !funded && (
         <div className="notice ok">
-          Pledge saved. Your card is charged only if this wish is fully covered by its deadline. If not, nothing is charged.
+          Pledge saved. Your card is charged only if this wish is fully covered by its deadline. If not, nothing is charged. Either way, you can now <Link href="/wish/new">post a wish of your own</Link>.
         </div>
       )}
       {failed.length > 0 && (

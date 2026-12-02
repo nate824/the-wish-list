@@ -52,3 +52,9 @@ Migration `0010_draw.sql`.
 31. **Never deals** your own wish, one you've given to (verified, review, or a live pledge), or one that's fully covered. Give to your draw (or it fills) and you get a fresh name right away.
 32. **Fair odds:** weighted random. Weight = (1 + days waiting) × (1 − half the funded share) × (1 + 0.1 × giving score, capped at 2×). GUESS, tunable in `pick_wish()`.
 33. **Direct wish links still work** so wishers can share their own wish. Giving score now boosts draw odds instead of feed rank.
+
+## Give to get, again (Nate, 2026-12-02). Brings back a gate (#2, #18 overruled).
+Migration `0011_give_to_get.sql`, run after 0010.
+34. **Each gift unlocks one wish post.** Any rail, from the $5 chip-in minimum up. The old deadlock (#18) is gone because chip-ins can be small.
+35. **What counts:** verified money, and card pledges as soon as they're made (an expired pledge still counts). Unpaid invoices, rejected/declined payments and review-held payments don't.
+36. **Founding 100 post without giving**, to seed the hat. Wishes posted before 0011 don't use a credit. Max 3 open wishes still applies.

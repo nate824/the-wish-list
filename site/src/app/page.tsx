@@ -10,8 +10,8 @@ export default function Home() {
         <h1>The <em>Wish</em> List</h1>
         <p className="lead">A worldwide Secret Santa.</p>
         <div className="row">
-          <Link href="/wish/new" className="btn">Make a wish</Link>
-          <Link href="/draw" className="btn secondary">Draw a name</Link>
+          <Link href="/draw" className="btn">Draw a name</Link>
+          <Link href="/wish/new" className="btn secondary">Make a wish</Link>
         </div>
         <svg className="ornaments" viewBox="0 0 230 250" aria-hidden="true">
           <defs>
@@ -37,8 +37,8 @@ export default function Home() {
       </section>
 
       <div className="steps">
-        <div className="step"><span className="n">1</span><b>Make a wish.</b>What&apos;s a gift you&apos;d really love?</div>
-        <div className="step"><span className="n">2</span><b>Draw a name.</b>No browsing. Like Secret Santa, you get one wish out of the hat. Cover it all, or chip in.</div>
+        <div className="step"><span className="n">1</span><b>Draw a name.</b>No browsing. Like Secret Santa, you get one wish out of the hat. Cover it all, or chip in.</div>
+        <div className="step"><span className="n">2</span><b>Make your wish.</b>Every gift you give unlocks a wish of your own.</div>
         <div className="step"><span className="n">3</span><b>Get yours granted.</b>Someone out there has your back.</div>
       </div>
 
