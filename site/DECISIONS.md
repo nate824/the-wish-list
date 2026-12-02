@@ -44,3 +44,11 @@ Migrations `0008_pledge_statuses.sql` (run alone first) and `0009_pooled_gifts.s
 26. **Feed rank** = wisher's giving score, then oldest first. Tier slices kept; "All" no longer shuffles.
 27. **Wisher payout fee on pooled wishes:** 0.25% per transfer, the fixed 25c once per wish (not per chip-in).
 28. **Founding 100** no longer does anything visible (posting is free for everyone). Counter code left in place.
+
+## Draw a name (Nate, 2026-12-02). Replaces browsing (#4, #26).
+Migration `0010_draw.sql`.
+29. **No browsing.** Givers draw one wish out of the hat at `/draw` (sign-in required). `/feed` redirects there; home has no wish grid.
+30. **A draw sticks for 24h** (`app_settings.draw_hours`), so reloading never reshuffles. **One redraw per draw** (`redraws_per_draw`); a redraw doesn't reset the 24h.
+31. **Never deals** your own wish, one you've given to (verified, review, or a live pledge), or one that's fully covered. Give to your draw (or it fills) and you get a fresh name right away.
+32. **Fair odds:** weighted random. Weight = (1 + days waiting) × (1 − half the funded share) × (1 + 0.1 × giving score, capped at 2×). GUESS, tunable in `pick_wish()`.
+33. **Direct wish links still work** so wishers can share their own wish. Giving score now boosts draw odds instead of feed rank.

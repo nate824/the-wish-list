@@ -15,10 +15,10 @@ export default async function NewWish() {
     <div style={{ maxWidth: 560, margin: "40px auto" }} className="stack">
       <h2 className="section" style={{ margin: 0 }}>Make a wish</h2>
       <div className="notice">
-        Your wish goes live right away. It ranks higher the more you give to others:{" "}
+        Your wish goes into the hat right away. It gets drawn more often the more you give to others:{" "}
         {me && me.givingScore > 0
           ? <>you have <b>{me.givingScore} giving points</b> from helping {me.wishesHelped} wish{me.wishesHelped === 1 ? "" : "es"}.</>
-          : <>you have no giving points yet, so it starts near the end of the list. <Link href="/feed">Chip in on any wish</Link>, even {usd(limits.min_contribution_cents)}, to move it up.</>}
+          : <>you have no giving points yet, so it gets the standard odds. <Link href="/draw">Draw a name and chip in</Link>, even {usd(limits.min_contribution_cents)}, to boost them.</>}
       </div>
       <WishForm stripeEnabled={STRIPE_ENABLED} maxPriceCents={limits.max_price_cents} userId={me?.id ?? null} />
     </div>

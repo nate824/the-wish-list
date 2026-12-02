@@ -1,56 +1,13 @@
-import { DEMO_MODE, adminEmails, type Tier } from "./config";
+import { DEMO_MODE, adminEmails } from "./config";
 import { DEMO_FOUNDING_LEFT, DEMO_WISHES } from "./demo";
 import { supabaseServer } from "./supabase/server";
 import type { PublicWish } from "./types";
 import { bioVideoUrl } from "./bioVideo";
 
-export const PER_TIER_PER_PAGE = 4;
-
-/** Feed rank: wishers who give more rank higher; ties go to whoever has waited longest. */
-function byRank(a: PublicWish, b: PublicWish) {
-  return (b.owner_score ?? 0) - (a.owner_score ?? 0) || a.created_at.localeCompare(b.created_at);
-}
-
 /** Expire pledges whose funding window ran out (cheap, idempotent). Keeps the shown totals honest. */
 async function expireStalePledges() {
   const sb = await supabaseServer();
   await sb.rpc("expire_stale_pledges");
-}
-
-/**
- * Feed: ranked by the wisher's giving score, then oldest first, built in tier slices so every
- * page mixes prices. "All" = the top N of each tier for this page, merged in rank order.
- */
-export async function getFeed(tier: Tier | "all", page: number) {
-  const n = PER_TIER_PER_PAGE;
-  const tiers: Tier[] = tier === "all" ? ["small", "mid", "big"] : [tier];
-  const pageSize = tier === "all" ? n : n * 3;
-  if (!DEMO_MODE) await expireStalePledges().catch(() => {});
-
-  const slices = await Promise.all(
-    tiers.map(async (t) => {
-      if (DEMO_MODE) {
-        return DEMO_WISHES.filter((w) => w.tier === t && w.status === "open")
-          .sort(byRank)
-          .slice(page * pageSize, page * pageSize + pageSize + 1);
-      }
-      const sb = await supabaseServer();
-      const { data, error } = await sb
-        .from("public_wishes")
-        .select("*")
-        .eq("status", "open")
-        .eq("tier", t)
-        .order("owner_score", { ascending: false })
-        .order("created_at", { ascending: true })
-        .range(page * pageSize, page * pageSize + pageSize); // one extra to detect "more"
-      if (error) throw error;
-      return (data ?? []) as PublicWish[];
-    }),
-  );
-
-  const hasMore = slices.some((s) => s.length > pageSize);
-  const items = slices.flatMap((s) => s.slice(0, pageSize));
-  return { wishes: tier === "all" ? items.sort(byRank) : items, hasMore };
 }
 
 export async function getWish(id: string): Promise<PublicWish | null> {
@@ -138,4 +95,28 @@ export async function getWishesGranted(): Promise<number | null> {
   } catch {
     return null;
   }
+}
+
+export type Draw = { wish: PublicWish | null; expiresAt: string | null; redrawsLeft: number; error?: string };
+
+/**
+ * The signed-in giver's drawn wish (a name out of the hat). The database keeps one draw per giver
+ * for 24h, so reloading never reshuffles. `redraw` puts the name back and deals another, once.
+ */
+export async function getDraw(redraw = false): Promise<Draw> {
+  if (DEMO_MODE) {
+    const open = DEMO_WISHES.filter((w) => w.status === "open");
+    return { wish: open[Math.floor(Math.random() * open.length)] ?? null, expiresAt: null, redrawsLeft: 0 };
+  }
+  const sb = await supabaseServer();
+  const { data, error } = await sb.rpc("draw_wish", { p_redraw: redraw });
+  if (error) {
+    // NO_REDRAWS / EMPTY: keep the current draw and say why.
+    const current = redraw ? await getDraw(false) : null;
+    const msg = error.message.replace(/^[A-Z_]+: /, "").replace(/ until .*$/, " until your draw expires");
+    return current ? { ...current, error: msg } : { wish: null, expiresAt: null, redrawsLeft: 0, error: msg };
+  }
+  const d = data as { wish_id: string | null; expires_at: string | null; redraws_left: number };
+  const wish = d.wish_id ? await getWish(d.wish_id) : null;
+  return { wish, expiresAt: d.expires_at, redrawsLeft: d.redraws_left };
 }

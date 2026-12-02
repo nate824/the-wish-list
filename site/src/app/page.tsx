@@ -1,11 +1,8 @@
 import Link from "next/link";
-import { WishCard } from "@/components/WishCard";
-import { getFeed } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
-  const { wishes } = await getFeed("all", 0);
+export default function Home() {
   return (
     <>
       <section className="hero snowy">
@@ -14,7 +11,7 @@ export default async function Home() {
         <p className="lead">A worldwide Secret Santa.</p>
         <div className="row">
           <Link href="/wish/new" className="btn">Make a wish</Link>
-          <Link href="/feed" className="btn secondary">Grant a wish</Link>
+          <Link href="/draw" className="btn secondary">Draw a name</Link>
         </div>
         <svg className="ornaments" viewBox="0 0 230 250" aria-hidden="true">
           <defs>
@@ -41,15 +38,11 @@ export default async function Home() {
 
       <div className="steps">
         <div className="step"><span className="n">1</span><b>Make a wish.</b>What&apos;s a gift you&apos;d really love?</div>
-        <div className="step"><span className="n">2</span><b>Grant someone&apos;s wish.</b>Cover the whole gift, or chip in with others.</div>
+        <div className="step"><span className="n">2</span><b>Draw a name.</b>No browsing. Like Secret Santa, you get one wish out of the hat. Cover it all, or chip in.</div>
         <div className="step"><span className="n">3</span><b>Get yours granted.</b>Someone out there has your back.</div>
       </div>
 
-      <h2 className="section">Top of the list</h2>
-      <div className="grid">
-        {wishes.slice(0, 8).map((w) => <WishCard key={w.id} wish={w} />)}
-      </div>
-      <div className="pager"><Link href="/feed" className="btn secondary">See all wishes</Link></div>
+      <div className="pager"><Link href="/draw" className="btn">Pull a name out of the hat</Link></div>
     </>
   );
 }

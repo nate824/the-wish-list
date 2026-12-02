@@ -16,7 +16,7 @@ export default function Login() {
     setState("sending");
     // TODO: Cloudflare Turnstile token check before sending (plan section 6)
     const sb = createBrowserClient(url, key);
-    const next = new URLSearchParams(window.location.search).get("next") ?? "/feed";
+    const next = new URLSearchParams(window.location.search).get("next") ?? "/draw";
     const { error } = await sb.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },

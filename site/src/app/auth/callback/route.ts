@@ -5,8 +5,8 @@ import { publicOrigin } from "@/lib/publicOrigin";
 // Magic-link landing. First verified sign-in also tries to claim a Founding 100 spot (atomic in DB).
 export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get("code");
-  const next = req.nextUrl.searchParams.get("next") ?? "/feed";
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/feed";
+  const next = req.nextUrl.searchParams.get("next") ?? "/draw";
+  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/draw";
   if (code) {
     const sb = await supabaseServer();
     const { error } = await sb.auth.exchangeCodeForSession(code);
