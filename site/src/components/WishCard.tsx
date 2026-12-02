@@ -13,7 +13,7 @@ export function WishCard({ wish }: { wish: PublicWish }) {
     <Link href={`/wish/${wish.id}`} className={`card tier-${wish.tier}`}>
       <div className="row" style={{ justifyContent: "space-between" }}>
         <span className={`pill ${wish.tier}`}>{wish.tier}</span>
-        {wish.owner_score > 0 && <span className="hint" title="This wisher gives too. Givers rank higher.">⭐ {wish.owner_score}</span>}
+        {wish.owner_score > 0 && <span className="hint" title="This wisher gives too. Givers get drawn more often.">⭐ {wish.owner_score}</span>}
       </div>
       <div className="price">{usd(wish.price_usd_cents)}</div>
       <div className="title">{wish.title}</div>

@@ -27,7 +27,7 @@ export default function SiteNav({ signedIn, isAdmin }: Props) {
         <span /><span /><span />
       </button>
       <nav id="site-menu" className={`main${open ? " open" : ""}`}>
-        <Link href="/feed">Browse<span className="wide"> wishes</span></Link>
+        <Link href="/draw">Draw<span className="wide"> a name</span></Link>
         <Link href="/wish/new">Post<span className="wide"> a wish</span></Link>
         {signedIn && <Link href="/gifts">Gifts</Link>}
         {signedIn && <Link href="/payouts">Payouts</Link>}

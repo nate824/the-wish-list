@@ -76,7 +76,7 @@ export default async function RoadmapPage() {
       </ol>
 
       <p className="hint">
-        The fastest way to move us along: <Link href="/feed">grant a wish</Link>. Questions about costs? See <Link href="/fees">Fees</Link>.
+        The fastest way to move us along: <Link href="/draw">draw a name and grant a wish</Link>. Questions about costs? See <Link href="/fees">Fees</Link>.
       </p>
     </div>
   );

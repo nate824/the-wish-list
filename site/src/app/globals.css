@@ -234,3 +234,6 @@ header.site { position: relative; z-index: 20; }
 .roadmap p { margin: 4px 0 0; }
 .roadmap .fundbar { margin-top: 10px; height: 10px; }
 .roadmap .fundbar .got { background: linear-gradient(90deg, var(--green), var(--gold)); }
+
+/* Draw a name */
+.eyebrow { display: inline-block; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }

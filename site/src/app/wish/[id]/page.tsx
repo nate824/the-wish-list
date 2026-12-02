@@ -32,17 +32,17 @@ export default async function WishPage({ params, searchParams }: {
     <div style={{ maxWidth: 640, margin: "40px auto" }} className="stack">
       {posted && (
         <div className="notice ok">
-          Your wish is live. Want it higher in the list? <Link href="/feed">Chip in on someone else&apos;s wish</Link>: every gift you give moves your wishes up.
+          Your wish is in the hat. Share this page with friends, and <Link href="/draw">draw a name</Link> to give to someone else: givers&apos; wishes get drawn more often.
         </div>
       )}
       {(paid || funded) && (
         <div className="notice ok">
-          {funded ? "That covered it. The wish is funded and every pledge is being charged now. 🎁" : "Payment received. Thank you!"} Your giving score goes up as soon as it clears.
+          {funded ? "That covered it. The wish is funded and every pledge is being charged now. 🎁" : "Payment received. Thank you!"} Your giving score goes up as soon as it clears, and you can now <Link href="/wish/new">post a wish of your own</Link> or <Link href="/draw">draw another name</Link>.
         </div>
       )}
       {pledged && !funded && (
         <div className="notice ok">
-          Pledge saved. Your card is charged only if this wish is fully covered by its deadline. If not, nothing is charged.
+          Pledge saved. Your card is charged only if this wish is fully covered by its deadline. If not, nothing is charged. Either way, you can now <Link href="/wish/new">post a wish of your own</Link>.
         </div>
       )}
       {failed.length > 0 && (
@@ -54,7 +54,7 @@ export default async function WishPage({ params, searchParams }: {
       <div className="panel stack">
         <div className="row" style={{ justifyContent: "space-between" }}>
           <span className={`pill ${wish.tier}`}>{wish.tier}</span>
-          {wish.owner_score > 0 && <span className="hint" title="Wishers who give rank higher in the list">⭐ Giver: {wish.owner_score} pts</span>}
+          {wish.owner_score > 0 && <span className="hint" title="Wishers who give get drawn more often">⭐ Giver: {wish.owner_score} pts</span>}
         </div>
         <div style={{ fontSize: "2rem", fontWeight: 800 }}>{usd(wish.price_usd_cents)}</div>
         <h1 style={{ margin: 0, fontSize: "1.5rem" }}>{wish.title}</h1>
